@@ -1,0 +1,54 @@
+# --- C / Compilation ---
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.out
+*.exe
+*.elf
+*.hex
+*.bin
+build/
+cmake-build-*/
+.cache/
+
+# --- Python / STT ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+.env/
+conda/
+
+# Audio, transcriptions temporaires et poids de modèles (ex. Whisper)
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.pt
+*.pth
+*.onnx
+*.bin
+models/
+recordings/
+
+# --- Secrets / Clés API ---
+.env
+.env.*
+!.env.example
+*credentials*.json
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
