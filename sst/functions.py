@@ -1,14 +1,22 @@
-import speech_recognition as sr
-import pyaudio 
 from gtts import gTTS
 import pygame 
 import time
 from pathlib import Path
+import unicodedata
+
 
 BASE_DIR = Path(__file__).resolve().parent
+
+def strip_accents(text: str) -> str:
+    decomposed = unicodedata.normalize("NFD", text.lower())
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
 def normaliser_transcription (transcription):
     # transformation de la chaine en tokens
-    chaine_tokenisee = transcription.split()
+    transcription= strip_accents(strip_accents(transcription.strip(".,!?;:")))
+    chaine_tokenisee = transcription.lower().split()
+
     print(chaine_tokenisee)
     return chaine_tokenisee
 
@@ -24,3 +32,4 @@ def tts(text):
     while pm.music.get_busy():
         time.sleep(0.1)
     pygame.mixer.quit()
+
