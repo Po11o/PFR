@@ -1,0 +1,5 @@
+SpeechRecognition
+gTTS
+PyAudio
+notebook
+pygame
